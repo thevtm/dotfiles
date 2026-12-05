@@ -3,7 +3,7 @@
 #   1. Instant prompt (must stay near the top)
 #   2. Environment
 #   3. Plugin manager (zinit) + plugins
-#   4. Tool integrations (fzf, zoxide, direnv)
+#   4. Tool integrations (fzf, mise, zoxide, direnv)
 #   5. Keybindings & options
 #   6. Local overrides
 
@@ -78,6 +78,9 @@ zinit light zsh-users/zsh-completions
 [[ -f /usr/share/fzf/completion.zsh   ]] && source /usr/share/fzf/completion.zsh
 export FZF_DEFAULT_COMMAND='rg --files'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# mise (replaces asdf) — tool versions from .tool-versions / mise.toml
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 # zoxide (replaces fasd) — `z <dir>` to jump, `zi` for interactive
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
